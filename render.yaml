@@ -72,7 +72,7 @@ services:
      # ---- IPゲート（GATE_DB_USER / GATE_DB_PASSWORD は、Agentが出すので、ここには書かない）----
      # GATE_CHILD_CMD / GATE_CHILD_ENV / GATE_UPSTREAM / GATE_UPSTREAM_HEALTH_PATH は、Dockerfile で設定済み
      - key: GATE_MODE
-       value: "observe"
+       value: "enforce"
      - key: GATE_PUBLIC_RULES
        value: "directus_news"
      - key: GATE_DB_HOST
