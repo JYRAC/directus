@@ -1,0 +1,15 @@
+snapshot:
+  interval: 24h
+  retention: 168h
+dbs:
+  - path: ${DB_FILENAME}
+    replica:
+      type: s3
+      bucket: directus-db
+      path: db
+      endpoint: ${STORAGE_GDRIVE_ENDPOINT}
+      region: us-east-1
+      force-path-style: true
+      access-key-id: ${STORAGE_GDRIVE_KEY}
+      secret-access-key: ${STORAGE_GDRIVE_SECRET}
+      sync-interval: 1m

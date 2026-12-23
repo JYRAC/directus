@@ -7,12 +7,11 @@ services:
    # デプロイは、deploy-secrets.yml だけが行う（wrapped token が、毎回、新しく要るため）
    autoDeploy: false
    envVars:
+     # SQLite。Litestream が rclone（S3）の directus-db バケットに退避する
      - key: DB_CLIENT
-       value: "pg"
-     - key: DB_SEARCH_PATH
-       value: "directus"
-     - key: DB_POOL_MIN
-       value: "0"
+       value: "sqlite3"
+     - key: DB_FILENAME
+       value: "/directus/database/data.db"
      - key: ADMIN_EMAIL
        value: "jyrac.directus@render.stki.org"
      - key: PUBLIC_URL

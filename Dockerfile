@@ -27,6 +27,14 @@ RUN apk add --no-cache curl && \
     mkdir -p /tmp/netbird-bin && \
     tar -xzf /tmp/netbird.tar.gz -C /tmp/netbird-bin netbird
 
+# Litestream を取得
+FROM alpine:3.24 AS litestream-download
+ARG LITESTREAM_VERSION=0.5.17
+RUN apk add --no-cache curl && \
+    curl -fsSL -o /tmp/litestream.tar.gz \
+      "https://github.com/benbjohnson/litestream/releases/download/v${LITESTREAM_VERSION}/litestream-${LITESTREAM_VERSION}-linux-x86_64.tar.gz" && \
+    tar -xzf /tmp/litestream.tar.gz -C /tmp litestream
+
 FROM directus/directus:12.7.0
 
 USER root
@@ -43,6 +51,11 @@ RUN apk add --no-cache curl && \
 
 COPY --from=netbird-download /tmp/netbird-bin/netbird /usr/local/bin/netbird
 COPY --from=gate-build /out/gate /app/gate
+COPY --from=litestream-download /tmp/litestream /usr/local/bin/litestream
+COPY openbao/litestream.yml /etc/litestream.yml
+COPY openbao/start.sh /start.sh
+RUN sed -i 's/\r$//' /start.sh && chmod +x /start.sh && \
+    mkdir -p /directus/database && chown node:node /directus/database
 
 # NetBird は非 root（node）で動かす。状態ファイルの置き場を、node が書けるようにしておく。
 # NetBird の実行確認もここで行う。

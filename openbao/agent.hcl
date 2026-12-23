@@ -17,10 +17,6 @@ env_template "AUTH_CASDOOR_CLIENT_SECRET" {
   contents = "{{ with secret \"kv/data/secrets/directus/config\" }}{{ .Data.data.casdoor_client_secret }}{{ end }}"
 }
 
-env_template "DB_CONNECTION_STRING" {
-  contents = "{{ with secret \"database/creds/directus\" }}postgresql://{{ .Data.username }}.kuajmlczxracqobxkzee:{{ .Data.password }}@aws-0-us-west-2.pooler.supabase.com:6543/postgres?sslmode=no-verify&options=-c%20search_path%3Ddirectus{{ end }}"
-}
-
 env_template "KEY" {
   contents = "{{ with secret \"kv/data/secrets/directus/config\" }}{{ .Data.data.key }}{{ end }}"
 }
@@ -61,7 +57,7 @@ exec {
     "-u", "HTTPS_PROXY", "-u", "HTTP_PROXY", "-u", "NO_PROXY",
     "-u", "https_proxy", "-u", "http_proxy", "-u", "no_proxy",
     "-u", "BAO_ADDR", "-u", "BAO_CACERT", "-u", "BAO_TLS_SERVER_NAME", "-u", "BAO_CLIENT_TIMEOUT",
-    "/app/gate"
+    "/start.sh"
   ]
   restart_on_secret_changes = "always"
 }
