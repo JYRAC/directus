@@ -24,7 +24,7 @@ RUN apk add --no-cache curl && \
       "https://github.com/benbjohnson/litestream/releases/download/v${LITESTREAM_VERSION}/litestream-${LITESTREAM_VERSION}-linux-x86_64.tar.gz" && \
     tar -xzf /tmp/litestream.tar.gz -C /tmp litestream
 
-FROM directus/directus:12.7.0
+FROM directus/directus:12.8.0
 
 USER root
 
