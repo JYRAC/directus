@@ -8,7 +8,7 @@ RUN go mod init gate && \
     go build -trimpath -ldflags="-s -w" -o /out/gate .
 
 # NetBird クライアントを取得
-FROM alpine:3.24 AS netbird-download
+FROM alpine:3.25 AS netbird-download
 ARG NETBIRD_VERSION=0.81.5
 RUN apk add --no-cache curl && \
     curl -fsSL -o /tmp/netbird.tar.gz \
@@ -17,7 +17,7 @@ RUN apk add --no-cache curl && \
     tar -xzf /tmp/netbird.tar.gz -C /tmp/netbird-bin netbird
 
 # Litestream を取得
-FROM alpine:3.24 AS litestream-download
+FROM alpine:3.25 AS litestream-download
 ARG LITESTREAM_VERSION=0.5.17
 RUN apk add --no-cache curl && \
     curl -fsSL -o /tmp/litestream.tar.gz \
